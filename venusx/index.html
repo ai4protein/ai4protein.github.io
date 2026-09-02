@@ -8,9 +8,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="data.js"></script>
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#leaderboard">Skip to leaderboard</a>
@@ -25,27 +25,31 @@
     <a href="#leaderboard">Leaderboard</a>
   </nav>
   <div class="toplinks">
-    <a href="https://openreview.net/forum?id=zcmL592XRG" target="_blank" rel="noopener">Paper</a>
+    <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf" target="_blank" rel="noopener">Paper</a>
     <a href="https://github.com/ai4protein/VenusX" target="_blank" rel="noopener">Code ↗</a>
     <a href="https://huggingface.co/collections/AI4Protein/venusx-dataset" target="_blank" rel="noopener">Data ↗</a>
   </div>
 </header>
 
 <main id="about">
-  <article class="research-post">
-    <div class="wrap blog-page">
+  <article class="research-post page">
       <header class="post-header">
         <p class="post-date">ICLR 2026</p>
         <div class="post-title-row">
           <h1>VenusX: Unlocking Fine-Grained Functional Understanding of Proteins</h1>
-          <a class="post-paper-link" href="https://openreview.net/forum?id=zcmL592XRG" target="_blank" rel="noopener">Full Paper →</a>
+          <a class="post-paper-link" href="https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf" target="_blank" rel="noopener">Full Paper →</a>
         </div>
-        <p class="post-byline"><a href="https://tyang816.github.io" target="_blank" rel="noopener">Yang Tan</a><sup>1,2*</sup>, Wenrui Gou<sup>2*</sup>, Bozitao Zhong<sup>1</sup>, Huiqun Yu<sup>2</sup>, Liang Hong<sup>1</sup>, and Bingxin Zhou<sup>1</sup></p>
+        <p class="post-byline"><a href="https://tyang816.github.io" target="_blank" rel="noopener">Yang Tan</a><sup>1,2,4*</sup>, Wenrui Gou<sup>3*</sup>, Bozitao Zhong<sup>1</sup>, Huiqun Yu<sup>3</sup>, Liang Hong<sup>1,4†</sup>, and Bingxin Zhou<sup>1†</sup></p>
         <p class="post-affiliations">
           <sup>1</sup>Shanghai Jiao Tong University
           <span aria-hidden="true">·</span>
-          <sup>2</sup>East China University of Science and Technology
+          <sup>2</sup>Shanghai Innovation Institute
+          <span aria-hidden="true">·</span>
+          <sup>3</sup>East China University of Science and Technology
+          <span aria-hidden="true">·</span>
+          <sup>4</sup>Shanghai Matwings Technology Co., Ltd.
         </p>
+        <p class="post-affiliations-note">* Equal contribution. † Corresponding authors.</p>
       </header>
 
       <nav class="post-contents" aria-label="Article contents">
@@ -64,7 +68,6 @@
         <h2>Three resolutions, one question</h2>
         <p>Each VenusX task asks a model to recover function below the protein label. Residue tasks are imbalanced binary classification. Fragment tasks assign InterPro families to contiguous regions. Pair tasks score whether two proteins or fragments share a family, without training.</p>
       </section>
-    </div>
 
     <div class="task-flow">
       <article>
@@ -127,10 +130,7 @@
 
       <figure class="figure-card" aria-label="Leaderboard chart">
         <h3 id="figureTitle">Primary scores</h3>
-        <div class="figure-chart">
-          <div class="figure-label-column" id="figureLabels"></div>
-          <div class="figure-plot" id="figurePlot"></div>
-        </div>
+        <div class="figure-chart" id="figureChart"></div>
         <p class="figure-note" id="figureNote"></p>
       </figure>
 
@@ -143,24 +143,32 @@
       </div>
     </section>
 
-    <div class="wrap blog-page">
-      <p class="post-citation" id="cite">
-        <strong>Citation</strong>
-        Yang Tan, Wenrui Gou, Bozitao Zhong, Huiqun Yu, Liang Hong, and Bingxin Zhou.
-        <a href="https://openreview.net/forum?id=zcmL592XRG"><em>VenusX: Unlocking Fine-Grained Functional Understanding of Proteins.</em></a>
-        ICLR 2026.
-        <a href="https://arxiv.org/abs/2505.11812">arXiv:2505.11812</a>
-      </p>
+      <div class="post-citation" id="cite">
+        <p>
+          <strong>Citation</strong>
+          Yang Tan, Wenrui Gou, Bozitao Zhong, Huiqun Yu, Liang Hong, and Bingxin Zhou.
+          VenusX: Unlocking Fine-Grained Functional Understanding of Proteins.
+          In <em>The Fourteenth International Conference on Learning Representations</em>, 2026.
+          <a href="https://openreview.net/forum?id=zcmL592XRG">https://openreview.net/forum?id=zcmL592XRG</a>
+        </p>
+        <pre class="bibtex">@inproceedings{tan2026venusx,
+  title     = {{VenusX}: Unlocking Fine-Grained Functional Understanding of Proteins},
+  author    = {Yang Tan and Wenrui Gou and Bozitao Zhong and Huiqun Yu and Liang Hong and Bingxin Zhou},
+  booktitle = {The Fourteenth International Conference on Learning Representations},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=zcmL592XRG}
+}</pre>
+      </div>
       <footer class="post-footer">
         <p class="post-footer-links">
           <a href="#leaderboard">Leaderboard</a><span>·</span>
-          <a href="https://openreview.net/forum?id=zcmL592XRG">Paper</a><span>·</span>
+          <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/49c1879ae366644ce2c17fb39ddea982-Abstract-Conference.html">Paper</a><span>·</span>
+          <a href="https://openreview.net/forum?id=zcmL592XRG">OpenReview</a><span>·</span>
           <a href="https://github.com/ai4protein/VenusX">Code</a><span>·</span>
           <a href="https://huggingface.co/collections/AI4Protein/venusx-dataset">Data</a><span>·</span>
-          <a href="assets/venusx.pdf">PDF</a>
+          <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf">PDF</a>
         </p>
       </footer>
-    </div>
   </article>
 </main>
 </body>

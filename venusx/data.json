@@ -1217,6 +1217,30 @@
             "F1-Positive": 0.332,
             "Macro-F1": 0.659
           }
+        },
+        {
+          "model": "SaProt (AF_35M)",
+          "type": "seq_structure",
+          "typeLabel": "Sequence–structure",
+          "scores": {
+            "AUPR": 0.374
+          }
+        },
+        {
+          "model": "SaProt (AF_650M)",
+          "type": "seq_structure",
+          "typeLabel": "Sequence–structure",
+          "scores": {
+            "AUPR": 0.388
+          }
+        },
+        {
+          "model": "GVP-GNN",
+          "type": "structure",
+          "typeLabel": "Structure-only",
+          "scores": {
+            "AUPR": 0.301
+          }
         }
       ]
     },
@@ -1283,6 +1307,38 @@
             "Recall": 0.0,
             "F1-Positive": 0.0,
             "Macro-F1": 0.479
+          }
+        },
+        {
+          "model": "SaProt (AF_35M)",
+          "type": "seq_structure",
+          "typeLabel": "Sequence–structure",
+          "scores": {
+            "AUPR": 0.182
+          }
+        },
+        {
+          "model": "SaProt (AF_650M)",
+          "type": "seq_structure",
+          "typeLabel": "Sequence–structure",
+          "scores": {
+            "AUPR": 0.195
+          }
+        },
+        {
+          "model": "ProtSSN (k20_h512)",
+          "type": "seq_structure",
+          "typeLabel": "Sequence–structure",
+          "scores": {
+            "AUPR": 0.196
+          }
+        },
+        {
+          "model": "GVP-GNN",
+          "type": "structure",
+          "typeLabel": "Structure-only",
+          "scores": {
+            "AUPR": 0.118
           }
         }
       ]
@@ -3243,7 +3299,11 @@
       "source": "InterPro",
       "primary": "AUPR",
       "metrics": [
-        "AUPR"
+        "AUPR",
+        "Precision",
+        "Recall",
+        "F1-Positive",
+        "Macro-F1"
       ],
       "rows": [
         {
@@ -3251,7 +3311,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.932
+            "AUPR": 0.932,
+            "Precision": 0.851,
+            "Recall": 0.793,
+            "F1-Positive": 0.821,
+            "Macro-F1": 0.908
           }
         },
         {
@@ -3259,7 +3323,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.955
+            "AUPR": 0.955,
+            "Precision": 0.851,
+            "Recall": 0.848,
+            "F1-Positive": 0.85,
+            "Macro-F1": 0.923
           }
         },
         {
@@ -3267,7 +3335,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.895
+            "AUPR": 0.895,
+            "Precision": 0.833,
+            "Recall": 0.75,
+            "F1-Positive": 0.789,
+            "Macro-F1": 0.892
           }
         },
         {
@@ -3275,7 +3347,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.96
+            "AUPR": 0.96,
+            "Precision": 0.873,
+            "Recall": 0.864,
+            "F1-Positive": 0.869,
+            "Macro-F1": 0.933
           }
         },
         {
@@ -3283,7 +3359,11 @@
           "type": "seq_structure",
           "typeLabel": "Sequence–structure",
           "scores": {
-            "AUPR": 0.905
+            "AUPR": 0.905,
+            "Precision": 0.879,
+            "Recall": 0.733,
+            "F1-Positive": 0.8,
+            "Macro-F1": 0.897
           }
         },
         {
@@ -3291,7 +3371,11 @@
           "type": "seq_structure",
           "typeLabel": "Sequence–structure",
           "scores": {
-            "AUPR": 0.945
+            "AUPR": 0.945,
+            "Precision": 0.845,
+            "Recall": 0.85,
+            "F1-Positive": 0.848,
+            "Macro-F1": 0.922
           }
         },
         {
@@ -3299,7 +3383,11 @@
           "type": "seq_structure",
           "typeLabel": "Sequence–structure",
           "scores": {
-            "AUPR": 0.917
+            "AUPR": 0.917,
+            "Precision": 0.835,
+            "Recall": 0.801,
+            "F1-Positive": 0.818,
+            "Macro-F1": 0.906
           }
         },
         {
@@ -3307,7 +3395,11 @@
           "type": "structure",
           "typeLabel": "Structure-only",
           "scores": {
-            "AUPR": 0.898
+            "AUPR": 0.898,
+            "Precision": 0.824,
+            "Recall": 0.798,
+            "F1-Positive": 0.81,
+            "Macro-F1": 0.903
           }
         }
       ],
@@ -3323,7 +3415,11 @@
       "source": "InterPro",
       "primary": "AUPR",
       "metrics": [
-        "AUPR"
+        "AUPR",
+        "Precision",
+        "Recall",
+        "F1-Positive",
+        "Macro-F1"
       ],
       "rows": [
         {
@@ -3331,7 +3427,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.963
+            "AUPR": 0.963,
+            "Precision": 0.915,
+            "Recall": 0.897,
+            "F1-Positive": 0.906,
+            "Macro-F1": 0.951
           }
         },
         {
@@ -3339,7 +3439,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.971
+            "AUPR": 0.971,
+            "Precision": 0.905,
+            "Recall": 0.924,
+            "F1-Positive": 0.915,
+            "Macro-F1": 0.955
           }
         },
         {
@@ -3347,7 +3451,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.926
+            "AUPR": 0.926,
+            "Precision": 0.897,
+            "Recall": 0.839,
+            "F1-Positive": 0.867,
+            "Macro-F1": 0.931
           }
         },
         {
@@ -3355,7 +3463,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.97
+            "AUPR": 0.97,
+            "Precision": 0.919,
+            "Recall": 0.922,
+            "F1-Positive": 0.92,
+            "Macro-F1": 0.958
           }
         },
         {
@@ -3363,7 +3475,11 @@
           "type": "seq_structure",
           "typeLabel": "Sequence–structure",
           "scores": {
-            "AUPR": 0.927
+            "AUPR": 0.927,
+            "Precision": 0.902,
+            "Recall": 0.822,
+            "F1-Positive": 0.86,
+            "Macro-F1": 0.927
           }
         },
         {
@@ -3371,7 +3487,11 @@
           "type": "seq_structure",
           "typeLabel": "Sequence–structure",
           "scores": {
-            "AUPR": 0.96
+            "AUPR": 0.96,
+            "Precision": 0.9,
+            "Recall": 0.918,
+            "F1-Positive": 0.909,
+            "Macro-F1": 0.953
           }
         },
         {
@@ -3379,7 +3499,11 @@
           "type": "seq_structure",
           "typeLabel": "Sequence–structure",
           "scores": {
-            "AUPR": 0.907
+            "AUPR": 0.907,
+            "Precision": 0.887,
+            "Recall": 0.788,
+            "F1-Positive": 0.839,
+            "Macro-F1": 0.911
           }
         },
         {
@@ -3387,7 +3511,11 @@
           "type": "structure",
           "typeLabel": "Structure-only",
           "scores": {
-            "AUPR": 0.883
+            "AUPR": 0.883,
+            "Precision": 0.874,
+            "Recall": 0.788,
+            "F1-Positive": 0.829,
+            "Macro-F1": 0.911
           }
         }
       ],
@@ -3403,7 +3531,11 @@
       "source": "InterPro",
       "primary": "AUPR",
       "metrics": [
-        "AUPR"
+        "AUPR",
+        "Precision",
+        "Recall",
+        "F1-Positive",
+        "Macro-F1"
       ],
       "rows": [
         {
@@ -3411,7 +3543,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.897
+            "AUPR": 0.897,
+            "Precision": 0.879,
+            "Recall": 0.75,
+            "F1-Positive": 0.81,
+            "Macro-F1": 0.9
           }
         },
         {
@@ -3419,7 +3555,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.926
+            "AUPR": 0.926,
+            "Precision": 0.856,
+            "Recall": 0.755,
+            "F1-Positive": 0.858,
+            "Macro-F1": 0.925
           }
         },
         {
@@ -3427,7 +3567,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.803
+            "AUPR": 0.803,
+            "Precision": 0.803,
+            "Recall": 0.597,
+            "F1-Positive": 0.701,
+            "Macro-F1": 0.843
           }
         },
         {
@@ -3435,7 +3579,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.932
+            "AUPR": 0.932,
+            "Precision": 0.932,
+            "Recall": 0.744,
+            "F1-Positive": 0.858,
+            "Macro-F1": 0.925
           }
         },
         {
@@ -3443,7 +3591,11 @@
           "type": "seq_structure",
           "typeLabel": "Sequence–structure",
           "scores": {
-            "AUPR": 0.775
+            "AUPR": 0.775,
+            "Precision": 0.841,
+            "Recall": 0.649,
+            "F1-Positive": 0.689,
+            "Macro-F1": 0.837
           }
         },
         {
@@ -3451,7 +3603,11 @@
           "type": "seq_structure",
           "typeLabel": "Sequence–structure",
           "scores": {
-            "AUPR": 0.912
+            "AUPR": 0.912,
+            "Precision": 0.828,
+            "Recall": 0.7,
+            "F1-Positive": 0.851,
+            "Macro-F1": 0.921
           }
         },
         {
@@ -3459,7 +3615,11 @@
           "type": "seq_structure",
           "typeLabel": "Sequence–structure",
           "scores": {
-            "AUPR": 0.895
+            "AUPR": 0.895,
+            "Precision": 0.815,
+            "Recall": 0.852,
+            "F1-Positive": 0.833,
+            "Macro-F1": 0.912
           }
         },
         {
@@ -3467,7 +3627,11 @@
           "type": "structure",
           "typeLabel": "Structure-only",
           "scores": {
-            "AUPR": 0.792
+            "AUPR": 0.792,
+            "Precision": 0.781,
+            "Recall": 0.718,
+            "F1-Positive": 0.748,
+            "Macro-F1": 0.867
           }
         }
       ],
@@ -3483,7 +3647,11 @@
       "source": "InterPro",
       "primary": "AUPR",
       "metrics": [
-        "AUPR"
+        "AUPR",
+        "Precision",
+        "Recall",
+        "F1-Positive",
+        "Macro-F1"
       ],
       "rows": [
         {
@@ -3491,7 +3659,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.85
+            "AUPR": 0.85,
+            "Precision": 0.802,
+            "Recall": 0.731,
+            "F1-Positive": 0.765,
+            "Macro-F1": 0.863
           }
         },
         {
@@ -3499,7 +3671,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.857
+            "AUPR": 0.857,
+            "Precision": 0.795,
+            "Recall": 0.861,
+            "F1-Positive": 0.774,
+            "Macro-F1": 0.868
           }
         },
         {
@@ -3507,7 +3683,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.796
+            "AUPR": 0.796,
+            "Precision": 0.793,
+            "Recall": 0.592,
+            "F1-Positive": 0.681,
+            "Macro-F1": 0.816
           }
         },
         {
@@ -3515,7 +3695,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.87
+            "AUPR": 0.87,
+            "Precision": 0.817,
+            "Recall": 0.831,
+            "F1-Positive": 0.779,
+            "Macro-F1": 0.871
           }
         },
         {
@@ -3523,7 +3707,11 @@
           "type": "seq_structure",
           "typeLabel": "Sequence–structure",
           "scores": {
-            "AUPR": 0.784
+            "AUPR": 0.784,
+            "Precision": 0.783,
+            "Recall": 0.954,
+            "F1-Positive": 0.709,
+            "Macro-F1": 0.832
           }
         },
         {
@@ -3531,7 +3719,11 @@
           "type": "seq_structure",
           "typeLabel": "Sequence–structure",
           "scores": {
-            "AUPR": 0.841
+            "AUPR": 0.841,
+            "Precision": 0.818,
+            "Recall": 0.96,
+            "F1-Positive": 0.754,
+            "Macro-F1": 0.857
           }
         },
         {
@@ -3539,7 +3731,11 @@
           "type": "seq_structure",
           "typeLabel": "Sequence–structure",
           "scores": {
-            "AUPR": 0.765
+            "AUPR": 0.765,
+            "Precision": 0.775,
+            "Recall": 0.676,
+            "F1-Positive": 0.72,
+            "Macro-F1": 0.837
           }
         },
         {
@@ -3547,7 +3743,11 @@
           "type": "structure",
           "typeLabel": "Structure-only",
           "scores": {
-            "AUPR": 0.736
+            "AUPR": 0.736,
+            "Precision": 0.756,
+            "Recall": 0.669,
+            "F1-Positive": 0.71,
+            "Macro-F1": 0.831
           }
         }
       ],
@@ -3563,7 +3763,11 @@
       "source": "InterPro",
       "primary": "AUPR",
       "metrics": [
-        "AUPR"
+        "AUPR",
+        "Precision",
+        "Recall",
+        "F1-Positive",
+        "Macro-F1"
       ],
       "rows": [
         {
@@ -3571,7 +3775,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.645
+            "AUPR": 0.645,
+            "Precision": 0.644,
+            "Recall": 0.423,
+            "F1-Positive": 0.51,
+            "Macro-F1": 0.68
           }
         },
         {
@@ -3579,7 +3787,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.657
+            "AUPR": 0.657,
+            "Precision": 0.634,
+            "Recall": 0.478,
+            "F1-Positive": 0.545,
+            "Macro-F1": 0.697
           }
         },
         {
@@ -3587,7 +3799,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.592
+            "AUPR": 0.592,
+            "Precision": 0.596,
+            "Recall": 0.42,
+            "F1-Positive": 0.494,
+            "Macro-F1": 0.665
           }
         },
         {
@@ -3595,7 +3811,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.665
+            "AUPR": 0.665,
+            "Precision": 0.646,
+            "Recall": 0.49,
+            "F1-Positive": 0.557,
+            "Macro-F1": 0.745
           }
         },
         {
@@ -3603,7 +3823,11 @@
           "type": "seq_structure",
           "typeLabel": "Sequence–structure",
           "scores": {
-            "AUPR": 0.584
+            "AUPR": 0.584,
+            "Precision": 0.615,
+            "Recall": 0.84,
+            "F1-Positive": 0.462,
+            "Macro-F1": 0.651
           }
         },
         {
@@ -3611,7 +3835,11 @@
           "type": "seq_structure",
           "typeLabel": "Sequence–structure",
           "scores": {
-            "AUPR": 0.64
+            "AUPR": 0.64,
+            "Precision": 0.656,
+            "Recall": 0.414,
+            "F1-Positive": 0.508,
+            "Macro-F1": 0.679
           }
         },
         {
@@ -3627,7 +3855,11 @@
           "type": "structure",
           "typeLabel": "Structure-only",
           "scores": {
-            "AUPR": 0.557
+            "AUPR": 0.557,
+            "Precision": 0.557,
+            "Recall": 0.309,
+            "F1-Positive": 0.408,
+            "Macro-F1": 0.623
           }
         }
       ],
@@ -3643,7 +3875,11 @@
       "source": "BioLiP",
       "primary": "AUPR",
       "metrics": [
-        "AUPR"
+        "AUPR",
+        "Precision",
+        "Recall",
+        "F1-Positive",
+        "Macro-F1"
       ],
       "rows": [
         {
@@ -3651,7 +3887,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.465
+            "AUPR": 0.465,
+            "Precision": 0.637,
+            "Recall": 0.317,
+            "F1-Positive": 0.423,
+            "Macro-F1": 0.705
           }
         },
         {
@@ -3659,7 +3899,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.494
+            "AUPR": 0.494,
+            "Precision": 0.646,
+            "Recall": 0.356,
+            "F1-Positive": 0.459,
+            "Macro-F1": 0.723
           }
         },
         {
@@ -3667,7 +3911,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.41
+            "AUPR": 0.41,
+            "Precision": 0.619,
+            "Recall": 0.264,
+            "F1-Positive": 0.37,
+            "Macro-F1": 0.678
           }
         },
         {
@@ -3675,7 +3923,35 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.487
+            "AUPR": 0.487,
+            "Precision": 0.66,
+            "Recall": 0.335,
+            "F1-Positive": 0.444,
+            "Macro-F1": 0.715
+          }
+        },
+        {
+          "model": "SaProt (AF_35M)",
+          "type": "seq_structure",
+          "typeLabel": "Sequence–structure",
+          "scores": {
+            "AUPR": 0.33
+          }
+        },
+        {
+          "model": "SaProt (AF_650M)",
+          "type": "seq_structure",
+          "typeLabel": "Sequence–structure",
+          "scores": {
+            "AUPR": 0.389
+          }
+        },
+        {
+          "model": "GVP-GNN",
+          "type": "structure",
+          "typeLabel": "Structure-only",
+          "scores": {
+            "AUPR": 0.337
           }
         }
       ],
@@ -3691,7 +3967,11 @@
       "source": "BioLiP",
       "primary": "AUPR",
       "metrics": [
-        "AUPR"
+        "AUPR",
+        "Precision",
+        "Recall",
+        "F1-Positive",
+        "Macro-F1"
       ],
       "rows": [
         {
@@ -3699,7 +3979,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.496
+            "AUPR": 0.496,
+            "Precision": 0.674,
+            "Recall": 0.316,
+            "F1-Positive": 0.43,
+            "Macro-F1": 0.708
           }
         },
         {
@@ -3707,7 +3991,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.535
+            "AUPR": 0.535,
+            "Precision": 0.675,
+            "Recall": 0.386,
+            "F1-Positive": 0.491,
+            "Macro-F1": 0.739
           }
         },
         {
@@ -3715,7 +4003,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.466
+            "AUPR": 0.466,
+            "Precision": 0.706,
+            "Recall": 0.257,
+            "F1-Positive": 0.377,
+            "Macro-F1": 0.682
           }
         },
         {
@@ -3723,7 +4015,35 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.527
+            "AUPR": 0.527,
+            "Precision": 0.677,
+            "Recall": 0.357,
+            "F1-Positive": 0.483,
+            "Macro-F1": 0.735
+          }
+        },
+        {
+          "model": "SaProt (AF_35M)",
+          "type": "seq_structure",
+          "typeLabel": "Sequence–structure",
+          "scores": {
+            "AUPR": 0.354
+          }
+        },
+        {
+          "model": "SaProt (AF_650M)",
+          "type": "seq_structure",
+          "typeLabel": "Sequence–structure",
+          "scores": {
+            "AUPR": 0.411
+          }
+        },
+        {
+          "model": "GVP-GNN",
+          "type": "structure",
+          "typeLabel": "Structure-only",
+          "scores": {
+            "AUPR": 0.374
           }
         }
       ],
@@ -3739,7 +4059,11 @@
       "source": "SAbDab",
       "primary": "AUPR",
       "metrics": [
-        "AUPR"
+        "AUPR",
+        "Precision",
+        "Recall",
+        "F1-Positive",
+        "Macro-F1"
       ],
       "rows": [
         {
@@ -3747,7 +4071,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.184
+            "AUPR": 0.184,
+            "Precision": 0.384,
+            "Recall": 0.043,
+            "F1-Positive": 0.077,
+            "Macro-F1": 0.518
           }
         },
         {
@@ -3755,7 +4083,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.202
+            "AUPR": 0.202,
+            "Precision": 1.0,
+            "Recall": 0.003,
+            "F1-Positive": 0.006,
+            "Macro-F1": 0.484
           }
         },
         {
@@ -3763,7 +4095,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.177
+            "AUPR": 0.177,
+            "Precision": 0.432,
+            "Recall": 0.005,
+            "F1-Positive": 0.01,
+            "Macro-F1": 0.486
           }
         },
         {
@@ -3771,7 +4107,43 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.215
+            "AUPR": 0.215,
+            "Precision": 1.0,
+            "Recall": 0.008,
+            "F1-Positive": 0.002,
+            "Macro-F1": 0.489
+          }
+        },
+        {
+          "model": "SaProt (AF_35M)",
+          "type": "seq_structure",
+          "typeLabel": "Sequence–structure",
+          "scores": {
+            "AUPR": 0.194
+          }
+        },
+        {
+          "model": "SaProt (AF_650M)",
+          "type": "seq_structure",
+          "typeLabel": "Sequence–structure",
+          "scores": {
+            "AUPR": 0.237
+          }
+        },
+        {
+          "model": "ProtSSN (k20_h512)",
+          "type": "seq_structure",
+          "typeLabel": "Sequence–structure",
+          "scores": {
+            "AUPR": 0.2
+          }
+        },
+        {
+          "model": "GVP-GNN",
+          "type": "structure",
+          "typeLabel": "Structure-only",
+          "scores": {
+            "AUPR": 0.139
           }
         }
       ],
@@ -3787,7 +4159,11 @@
       "source": "SAbDab",
       "primary": "AUPR",
       "metrics": [
-        "AUPR"
+        "AUPR",
+        "Precision",
+        "Recall",
+        "F1-Positive",
+        "Macro-F1"
       ],
       "rows": [
         {
@@ -3795,7 +4171,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.277
+            "AUPR": 0.277,
+            "Precision": 0.545,
+            "Recall": 0.091,
+            "F1-Positive": 0.156,
+            "Macro-F1": 0.562
           }
         },
         {
@@ -3803,7 +4183,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.29
+            "AUPR": 0.29,
+            "Precision": 0.512,
+            "Recall": 0.139,
+            "F1-Positive": 0.218,
+            "Macro-F1": 0.593
           }
         },
         {
@@ -3811,7 +4195,11 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.266
+            "AUPR": 0.266,
+            "Precision": 0.534,
+            "Recall": 0.072,
+            "F1-Positive": 0.126,
+            "Macro-F1": 0.547
           }
         },
         {
@@ -3819,11 +4207,49 @@
           "type": "sequence",
           "typeLabel": "Sequence-only",
           "scores": {
-            "AUPR": 0.27
+            "AUPR": 0.27,
+            "Precision": 0.571,
+            "Recall": 0.054,
+            "F1-Positive": 0.098,
+            "Macro-F1": 0.533
+          }
+        },
+        {
+          "model": "SaProt (AF_35M)",
+          "type": "seq_structure",
+          "typeLabel": "Sequence–structure",
+          "scores": {
+            "AUPR": 0.256
+          }
+        },
+        {
+          "model": "SaProt (AF_650M)",
+          "type": "seq_structure",
+          "typeLabel": "Sequence–structure",
+          "scores": {
+            "AUPR": 0.308
+          }
+        },
+        {
+          "model": "ProtSSN (k20_h512)",
+          "type": "seq_structure",
+          "typeLabel": "Sequence–structure",
+          "scores": {
+            "AUPR": 0.274
+          }
+        },
+        {
+          "model": "GVP-GNN",
+          "type": "structure",
+          "typeLabel": "Structure-only",
+          "scores": {
+            "AUPR": 0.196
           }
         }
       ],
       "fromPaper": true
     }
-  ]
+  ],
+  "paperPdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf",
+  "paperPage": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/49c1879ae366644ce2c17fb39ddea982-Abstract-Conference.html"
 }

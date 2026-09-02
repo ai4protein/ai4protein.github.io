@@ -109,6 +109,19 @@
     return metric === "AUC" || n >= 10 ? n.toFixed(1) : n.toFixed(3);
   };
 
+  const HEAD = {
+    mean: "Mean",
+    AUPR: "AUPR",
+    Precision: "Prec.",
+    Recall: "Recall",
+    "F1-Positive": "F1+",
+    "Macro-F1": "Macro-F1",
+    Accuracy: "Acc.",
+    MCC: "MCC",
+    AUC: "AUC",
+  };
+  const head = (key, fallback) => HEAD[key] || fallback || key;
+
   const primaryOf = (boards) => boards[0]?.primary || "AUPR";
 
   const metricOptions = () => {
@@ -236,8 +249,8 @@
 
   const sortHead = (key, label) => {
     const on = state.sortKey === key;
-    const arrow = on ? (state.sortDir < 0 ? "↓" : "↑") : "↕";
-    return `<button type="button" data-sort="${esc(key)}" aria-label="Sort by ${esc(label)}">${esc(label)} ${arrow}</button>`;
+    const arrow = on ? (state.sortDir < 0 ? "↓" : "↑") : "";
+    return `<button type="button" data-sort="${esc(key)}" ${on ? 'data-sorted="1"' : ""} aria-label="Sort by ${esc(label)}">${esc(label)}${arrow ? `<span class="sort-mark">${arrow}</span>` : ""}</button>`;
   };
 
   const renderChart = (rows, metricKey, metricLabel) => {
@@ -253,24 +266,24 @@
     const axisLabel = (t) => (isPct ? String(Math.round(t)) : t.toFixed(2));
 
     const chartRows = rows.slice(0, 14);
-    const labels = chartRows
-      .map((r) => {
-        const color = TYPE_COLOR[r.type] || "#7a736b";
-        return `<div class="figure-label"><i style="--dot:${color}"></i><span>${esc(r.model)}</span></div>`;
-      })
-      .join("");
-    const bars = chartRows
+    const body = chartRows
       .map((r) => {
         const v = valueOf(r, metricKey);
         const color = TYPE_COLOR[r.type] || "#7a736b";
         const pct = v == null ? 0 : ((v - min) / (axisMax - min || span)) * 100;
-        return `<div class="figure-row"><div class="figure-bar" style="width:${pct.toFixed(2)}%;background:${color};--w:${pct.toFixed(2)}%"></div><span class="figure-value" style="--w:${pct.toFixed(2)}%">${fmt(metricLabel, v)}</span></div>`;
+        return `<div class="figure-row">
+          <div class="figure-label"><i style="--dot:${color}"></i><span>${esc(r.model)}</span></div>
+          <div class="figure-track"><div class="figure-bar" style="width:${pct.toFixed(2)}%;background:${color}"></div></div>
+          <div class="figure-value">${fmt(metricLabel, v)}</div>
+        </div>`;
       })
       .join("");
     const axis = ticks
       .map((t, i) => {
         const left = ((t - min) / (axisMax - min || 1)) * 100;
-        return `<span style="left:${i === 0 ? "0" : left.toFixed(2)}%">${axisLabel(t)}</span>`;
+        const edge = i === 0 ? " is-first" : "";
+        const last = i === ticks.length - 1 ? " is-last" : "";
+        return `<span class="${(edge + last).trim()}" style="left:${left.toFixed(2)}%">${axisLabel(t)}</span>`;
       })
       .join("");
 
@@ -278,48 +291,49 @@
       state.view === "aggregate"
         ? `${metricLabel} across ${targetsFor().length} targets`
         : `${currentBoard().targetLabel} · ${metricLabel}`;
-    document.getElementById("figureLabels").innerHTML = labels;
-    document.getElementById("figurePlot").innerHTML = `${bars}<div class="figure-axis">${axis}</div>`;
+    document.getElementById("figureChart").innerHTML =
+      `${body}<div class="figure-axis-row"><div class="figure-label" aria-hidden="true"></div><div class="figure-axis">${axis}</div><div class="figure-value" aria-hidden="true"></div></div>`;
     document.getElementById("figureNote").textContent =
       rows.length > 14 ? `Showing the top 14 of ${rows.length} models on the current sort.` : "Higher is better. Color encodes model modality.";
   };
 
-  const renderTable = (rows, metricKey) => {
+  const renderTable = (rows) => {
     const table = document.getElementById("board");
+    const th = (c) => {
+      const klass = c.klass;
+      const label = c.key === "rank" || c.key === "ref" ? esc(c.label) : sortHead(c.key, c.label);
+      return `<th class="sortable ${klass}" scope="col">${label}</th>`;
+    };
     if (state.view === "aggregate") {
       const targets = targetsFor();
       const p = primaryOf(boardsOf());
       const cols = [
-        { key: "rank", label: "#" },
-        { key: "model", label: "Model" },
-        { key: "mean", label: `Mean ${p}`, num: true },
-        ...targets.map((t) => ({ key: `t:${t.id}`, label: t.label, num: true })),
-        { key: "class", label: "Class" },
-        { key: "ref", label: "Ref" },
+        { key: "rank", label: "#", klass: "col-rank" },
+        { key: "model", label: "Model", klass: "col-model" },
+        { key: "mean", label: head("mean"), num: true, klass: "col-mean" },
+        ...targets.map((t) => ({ key: `t:${t.id}`, label: t.label, num: true, klass: "col-num" })),
+        { key: "ref", label: "Ref", klass: "col-ref" },
       ];
       const best = {};
       cols.filter((c) => c.num).forEach((c) => {
         best[c.key] = Math.max(...rows.map((r) => valueOf(r, c.key)).filter((v) => v != null), -Infinity);
       });
-      table.tHead.innerHTML = `<tr class="group"><th colspan="3"></th><th colspan="${targets.length}">${esc(p)} by target</th><th colspan="2"></th></tr><tr>${cols
-        .map((c, i) => `<th class="sortable ${i === 0 ? "sticky-1" : i === 1 ? "sticky-2" : ""}" scope="col">${c.key === "rank" || c.key === "ref" ? esc(c.label) : sortHead(c.key, c.label)}</th>`)
-        .join("")}</tr>`;
+      table.tHead.innerHTML = `<tr>${cols.map(th).join("")}</tr>`;
       table.tBodies[0].innerHTML = rows
         .map((r, i) => {
           const cells = cols
             .map((c) => {
-              if (c.key === "rank") return `<td class="rank sticky-1">${i + 1}</td>`;
+              if (c.key === "rank") return `<td class="col-rank">${i + 1}</td>`;
               if (c.key === "model") {
-                return `<td class="model-cell sticky-2" style="--dot:${TYPE_COLOR[r.type]}"><i></i>${esc(r.model)}<small>${esc(r.typeLabel)}</small></td>`;
+                return `<td class="col-model model-cell" style="--dot:${TYPE_COLOR[r.type]}"><i></i>${esc(r.model)}<small>${esc(r.typeLabel)}</small></td>`;
               }
-              if (c.key === "class") return `<td>${esc(r.typeLabel)}</td>`;
               if (c.key === "ref") {
                 const href = MODEL_REF[r.model];
-                return `<td>${href ? `<a class="source-link" href="${esc(href)}" target="_blank" rel="noopener">↗</a>` : "—"}</td>`;
+                return `<td class="col-ref">${href ? `<a class="source-link" href="${esc(href)}" target="_blank" rel="noopener">↗</a>` : "—"}</td>`;
               }
               const v = valueOf(r, c.key);
               const isBest = v != null && v === best[c.key];
-              return `<td class="${isBest ? "best " : ""}${c.key === "mean" ? "score-cell" : ""}">${fmt(p, v)}</td>`;
+              return `<td class="${c.klass}${isBest ? " best" : ""}${c.key === "mean" ? " score-cell" : ""}">${fmt(p, v)}</td>`;
             })
             .join("");
           return `<tr>${cells}</tr>`;
@@ -329,35 +343,31 @@
       const b = currentBoard();
       const metrics = b.metrics;
       const cols = [
-        { key: "rank", label: "#" },
-        { key: "model", label: "Model" },
-        ...metrics.map((m) => ({ key: m, label: m, num: true })),
-        { key: "class", label: "Class" },
-        { key: "ref", label: "Ref" },
+        { key: "rank", label: "#", klass: "col-rank" },
+        { key: "model", label: "Model", klass: "col-model" },
+        ...metrics.map((m) => ({ key: m, label: head(m), num: true, klass: m === b.primary ? "col-mean" : "col-num" })),
+        { key: "ref", label: "Ref", klass: "col-ref" },
       ];
       const best = {};
       metrics.forEach((m) => {
         best[m] = Math.max(...rows.map((r) => r.scores[m]).filter((v) => v != null), -Infinity);
       });
-      table.tHead.innerHTML = `<tr>${cols
-        .map((c, i) => `<th class="sortable ${i === 0 ? "sticky-1" : i === 1 ? "sticky-2" : ""}" scope="col">${c.key === "rank" || c.key === "ref" ? esc(c.label) : sortHead(c.key, c.label)}</th>`)
-        .join("")}</tr>`;
+      table.tHead.innerHTML = `<tr>${cols.map(th).join("")}</tr>`;
       table.tBodies[0].innerHTML = rows
         .map((r, i) => {
           const cells = cols
             .map((c) => {
-              if (c.key === "rank") return `<td class="rank sticky-1">${i + 1}</td>`;
+              if (c.key === "rank") return `<td class="col-rank">${i + 1}</td>`;
               if (c.key === "model") {
-                return `<td class="model-cell sticky-2" style="--dot:${TYPE_COLOR[r.type]}"><i></i>${esc(r.model)}<small>${esc(r.typeLabel)}</small></td>`;
+                return `<td class="col-model model-cell" style="--dot:${TYPE_COLOR[r.type]}"><i></i>${esc(r.model)}<small>${esc(r.typeLabel)}</small></td>`;
               }
-              if (c.key === "class") return `<td>${esc(r.typeLabel)}</td>`;
               if (c.key === "ref") {
                 const href = MODEL_REF[r.model];
-                return `<td>${href ? `<a class="source-link" href="${esc(href)}" target="_blank" rel="noopener">↗</a>` : "—"}</td>`;
+                return `<td class="col-ref">${href ? `<a class="source-link" href="${esc(href)}" target="_blank" rel="noopener">↗</a>` : "—"}</td>`;
               }
               const v = r.scores[c.key];
               const isBest = v != null && v === best[c.key];
-              return `<td class="${isBest ? "best " : ""}${c.key === b.primary ? "score-cell" : ""}">${fmt(c.key, v)}</td>`;
+              return `<td class="${c.klass}${isBest ? " best" : ""}${c.key === b.primary ? " score-cell" : ""}">${fmt(c.key, v)}</td>`;
             })
             .join("");
           return `<tr>${cells}</tr>`;
@@ -420,7 +430,7 @@
       ? (metricKey === "mean" ? `Mean ${primaryOf(boardsOf())}` : targetsFor().find((t) => `t:${t.id}` === metricKey)?.label || metricKey)
       : metricKey;
     renderChart(rows, metricKey, metricLabel);
-    renderTable(rows, metricKey);
+    renderTable(rows);
     renderCaption(rows);
     syncUrl();
   };
